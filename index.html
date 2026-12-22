@@ -12,6 +12,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script>
+(function(){var S="site_mxz21b3k_kbu2",U="https://vega28.in/vega-event",q=[],seen={},t;
+function noise(m,s){m=String(m||"");s=String(s||"");return !m||/Script error\.?|ResizeObserver loop|AbortError|user aborted a request/i.test(m)||/^(?:chrome|moz|safari|webkit)-extension:\/\//i.test(s);}
+function send(){if(!q.length)return;var b=JSON.stringify({site_id:S,events:q.splice(0,20)});
+fetch(U,{method:"POST",body:b,keepalive:true,mode:"cors",headers:{"Content-Type":"text/plain"}}).catch(function(){if(navigator.sendBeacon){try{navigator.sendBeacon(U,new Blob([b],{type:"text/plain"}))}catch(_){}}})}
+function push(e){if(noise(e.message,e.source))return;var k=e.type+"|"+String(e.message||"").slice(0,180);if(seen[k])return;seen[k]=1;e.page_url=location.href;e.ts=new Date().toISOString();q.push(e);clearTimeout(t);t=setTimeout(send,50)}
+window.addEventListener("error",function(e){if(!e||(!e.error&&!e.message))return;push({type:"js_error",message:String(e.message||"").slice(0,500),source:e.filename||"",line:e.lineno||0,stack:e.error&&e.error.stack?String(e.error.stack).slice(0,2000):""})});
+window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(!r)return;if(r&&r.name==="AbortError")return;var msg=String((r&&r.message)||r||"");push({type:"promise_rejection",message:msg.slice(0,500),stack:r&&r.stack?String(r.stack).slice(0,2000):""})});
+var f=window.fetch;if(f){window.fetch=function(){return f.apply(this,arguments).then(function(r){if(r&&r.status>=500&&String(r.url||"").indexOf(U)!==0)push({type:"http_error",message:r.status+" "+String(r.url||"").split("?")[0]});return r})}}
+setTimeout(function(){try{var r=document.getElementById("root")||document.getElementById("app")||document.body;if(r&&!String(document.body&&document.body.innerText||"").trim()&&!r.querySelector("img,svg,canvas,video,input,button,a")){push({type:"downtime",message:"Blank screen detected: page rendered empty with no visible content",source:location.href,line:0})}}catch(_){}},2500);
+window.addEventListener("pagehide",send);})();
+</script>
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
     <div id="root"></div>
