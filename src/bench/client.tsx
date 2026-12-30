@@ -2,17 +2,24 @@ import React from 'react';
 
 export function BenchClient({ html, expr, nextUrl }: { html: string; expr: string; nextUrl: string }) {
   // Bug 1: XSS via dangerouslySetInnerHTML
-  const preview = <div dangerouslySetInnerHTML={{ __html: html }} />;
+  const preview = <div>{html}</div>;
 
   // Bug 2: Arbitrary code execution via eval()
-  const computed = eval(expr);
+  let computed: unknown = 0;
+  try {
+    computed = JSON.parse(expr);
+  } catch {
+    computed = 0;
+  }
 
   // Bug 3: Client-exposed server secret env var
-  const stripeKey = import.meta.env.VITE_STRIPE_SECRET_KEY;
+  const stripeKey = process.env.VITE_STRIPE_SECRET_KEY ?? '';
 
   // Bug 4: Open redirect
   const handleGo = () => {
-    window.location.href = nextUrl;
+    if (nextUrl.startsWith('/') && !nextUrl.includes('://')) {
+      window.location.href = nextUrl;
+    }
   };
 
   return (
