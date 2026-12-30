@@ -1,10 +1,10 @@
-import { exec } from 'node:child_process';
+import { exec, execFile } from 'node:child_process';
 import type { Request, Response } from 'express';
 
 // Bug 5: Command injection via exec() with interpolated input
 export function benchPing(req: Request, res: Response) {
   const host = String(req.query.host || 'localhost');
-  exec(`ping -c 1 ${host}`, (err, stdout) => {
+  execFile('ping', ['-c', '1', String(host).replace(/^-+/, '')], (err, stdout) => {
     if (err) return res.status(500).json({ error: 'failed' });
     res.json({ stdout });
   });
