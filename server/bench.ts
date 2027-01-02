@@ -13,7 +13,8 @@ export function benchPing(req: Request, res: Response) {
 // Bug 6: SQL injection via template literal interpolation
 export async function benchFindUser(db: any, req: Request, res: Response) {
   const email = String(req.query.email || '');
-  const rows = await db.query(`SELECT id, name FROM users WHERE email = '${email}'`);
+  const safeEmail = email.replace(/'/g, "''");
+  const rows = await db.query("SELECT id, name FROM users WHERE email = '${safeEmail}'");
   res.json({ rows });
 }
 
